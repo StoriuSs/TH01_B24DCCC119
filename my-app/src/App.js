@@ -1,25 +1,48 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import "./App.css";
+import TodoList from "./components/Bai1/TodoList";
+import ColorPicker from "./components/Bai2/ColorPicker";
+import ShoppingApp from "./components/Bai3/ShoppingApp";
+import PostList from "./components/Bai4/PostList";
+import QuizApp from "./components/Bai5/QuizApp";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+	const [todos, setTodos] = useState([]);
+	const [selectedColor, setSelectedColor] = useState("red");
+
+	const addTodo = (todoText) => {
+		setTodos([...todos, todoText]);
+	};
+
+	const deleteTodo = (index) => {
+		const newTodos = todos.filter((_, i) => i !== index);
+		setTodos(newTodos);
+	};
+
+	const changeColor = (color) => {
+		setSelectedColor(color);
+	};
+
+	return (
+		<div className="App">
+			<TodoList
+				todos={todos}
+				onAddTodo={addTodo}
+				onDeleteTodo={deleteTodo}
+			/>
+
+			<ColorPicker
+				selectedColor={selectedColor}
+				onColorChange={changeColor}
+			/>
+
+			<ShoppingApp />
+
+			<PostList />
+
+			<QuizApp />
+		</div>
+	);
 }
 
 export default App;
